@@ -13,11 +13,11 @@ const boyLook: CartoonLook = {
   skin: "#C98F6D",
   hair: "bald",
   hairColor: "#171717",
-  hat: "cap",
+  hat: "flatCap",
   hatColor: "#F8F7F2",
-  top: "shirt",
+  top: "blazer",
   topColor: "#F4F0E6",
-  top2: "#E4DED1",
+  top2: "#F4F0E6",
   bottom: "pants",
   bottomColor: "#E9E4D9",
   shoes: "canvas",
@@ -31,6 +31,7 @@ const girlLook: CartoonLook = {
   name: "Female lead - outdoor niqab",
   build: "teen",
   female: true,
+  heavy: 0.12,
   skin: "#090A0D",
   hair: "bald",
   hairColor: "#090A0D",
@@ -45,10 +46,10 @@ const girlLook: CartoonLook = {
   nose: "button",
 };
 
-const boy = cartoonCharacter(boyLook, { style: "anime", anime: "film" });
-const girl = cartoonCharacter(girlLook, { style: "anime", anime: "film" });
+const boy = cartoonCharacter(boyLook, { style: "anime", anime: "tv" });
+const girl = cartoonCharacter(girlLook, { style: "anime", anime: "tv" });
 boy.meta = { ...(boy.meta ?? {}), description: "Teen boy, approved outdoor look: white cap, no visible hair, off-white long shirt and loose trousers. Semi-realistic 2D anime-film finish." };
-girl.meta = { ...(girl.meta ?? {}), description: "Teen girl, approved outdoor look: loose black burqa and black niqab; face area is fully black with only the anime eyes visible. No hair visible." };
+girl.meta = { ...(girl.meta ?? {}), description: "Teen girl, approved outdoor look: loose black burqa and black niqab; face area is fully black with only clearly visible expressive eyes in a narrow eye opening. No hair visible." };
 writeFileSync(chars + "/male-lead.toon.json", JSON.stringify(boy, null, 2));
 writeFileSync(chars + "/female-lead.toon.json", JSON.stringify(girl, null, 2));
 
