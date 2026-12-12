@@ -41,7 +41,10 @@ jobs:
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: lead-characters-sample
-          path: lead-characters-sample.mp4
+          name: lead-characters-refined
+          path: |
+            lead-characters-sample.mp4
+            apps/desktop/sample/fahim-story/characters/*.toon.json
+            apps/desktop/sample/fahim-story/scenes/*.scene.json
           if-no-files-found: error
           retention-days: 7
