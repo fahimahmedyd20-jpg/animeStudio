@@ -32,9 +32,9 @@ jobs:
       - name: Install project
         run: pnpm install --frozen-lockfile
       - name: Validate animation scene
-        run: pnpm exec toon validate apps/desktop/sample/puddle-park/scenes/s01.scene.json
+        run: pnpm exec tsx packages/cli/src/bin.ts validate apps/desktop/sample/puddle-park/scenes/s01.scene.json
       - name: Render short MP4 sample
-        run: pnpm exec toon video apps/desktop/sample/puddle-park/scenes/s01.scene.json -o first-animation-sample.mp4 --from 0 --to 8 --fps 24 --width 960 --height 540 --workers 2 --crf 24
+        run: pnpm exec tsx packages/cli/src/bin.ts video apps/desktop/sample/puddle-park/scenes/s01.scene.json -o first-animation-sample.mp4 --from 0 --to 8 --fps 24 --width 960 --height 540 --workers 2 --crf 24
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
