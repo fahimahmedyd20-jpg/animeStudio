@@ -1,11 +1,12 @@
-name: First Animation MP4
+name: Lead Characters Animation MP4
 
 on:
   push:
     branches: [chatgpt/first-animation]
     paths:
       - ".github/workflows/chatgpt-first-animation.yml"
-      - "apps/desktop/sample/puddle-park/**"
+      - "scripts/chatgpt-character-sample.ts"
+      - "apps/desktop/sample/fahim-story/**"
       - "packages/**"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -31,14 +32,16 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig
       - name: Install project
         run: pnpm install --frozen-lockfile
-      - name: Validate animation scene
-        run: pnpm exec tsx packages/cli/src/bin.ts validate apps/desktop/sample/puddle-park/scenes/s01.scene.json
-      - name: Render short MP4 sample
-        run: pnpm exec tsx packages/cli/src/bin.ts video apps/desktop/sample/puddle-park/scenes/s01.scene.json -o first-animation-sample.mp4 --from 0 --to 8 --fps 24 --width 960 --height 540 --workers 2 --crf 24
+      - name: Generate the two lead characters and scene
+        run: pnpm exec tsx scripts/chatgpt-character-sample.ts
+      - name: Validate character scene
+        run: pnpm exec tsx packages/cli/src/bin.ts validate apps/desktop/sample/fahim-story/scenes/character-meet.scene.json
+      - name: Render lead characters MP4 sample
+        run: pnpm exec tsx packages/cli/src/bin.ts video apps/desktop/sample/fahim-story/scenes/character-meet.scene.json -o lead-characters-sample.mp4 --from 0 --to 8 --fps 24 --width 960 --height 540 --workers 2 --crf 20
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: first-animation-sample
-          path: first-animation-sample.mp4
+          name: lead-characters-sample
+          path: lead-characters-sample.mp4
           if-no-files-found: error
           retention-days: 7
