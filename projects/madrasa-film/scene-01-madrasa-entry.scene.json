@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "format": "toon-scene",
+  "version": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 8,
+  "background": "#e8e1d4",
+  "characters": {},
+  "world": {
+    "gravity": [0, 2200],
+    "ground": 900,
+    "walls": true
+  },
+  "layers": [
+    {
+      "id": "background",
+      "parallax": 0,
+      "z": -100,
+      "art": "<rect x='0' y='0' width='1920' height='1080' fill='#e8e1d4'/><rect x='0' y='760' width='1920' height='320' fill='#b7a58d'/>"
+    },
+    {
+      "id": "madrasa-building",
+      "parallax": 0.2,
+      "z": -80,
+      "art": "<rect x='520' y='330' width='880' height='440' fill='#d8c6a8' stroke='#75634d' stroke-width='8'/><path d='M470 340 L960 90 L1450 340 Z' fill='#8c765c' stroke='#75634d' stroke-width='8'/><rect x='850' y='520' width='220' height='250' fill='#755b43'/><path d='M850 520 Q960 390 1070 520' fill='none' stroke='#755b43' stroke-width='12'/><rect x='610' y='430' width='130' height='150' fill='#9eb4b5' stroke='#75634d' stroke-width='8'/><rect x='1180' y='430' width='130' height='150' fill='#9eb4b5' stroke='#75634d' stroke-width='8'/>"
+    }
+  ],
+  "actors": [],
+  "props": [],
+  "script": []
+}
